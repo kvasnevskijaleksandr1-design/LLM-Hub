@@ -10,8 +10,8 @@ jobs:
           distribution: "temurin"
           java-version: "17"
       - uses: android-actions/setup-android@v3
-      - name: Accept All Licenses
-        run: yes | sdkmanager --licenses || true
+        with:
+          packages: "ndk;29.0.13113456"
       - name: Unlock Premium & Build APK
         run: |
           cd android
