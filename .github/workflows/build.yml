@@ -9,8 +9,9 @@ jobs:
         with:
           distribution: "temurin"
           java-version: "17"
-      - name: Accept Android Licenses
-        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+      - uses: android-actions/setup-android@v3
+      - name: Accept All Licenses
+        run: yes | sdkmanager --licenses || true
       - name: Unlock Premium & Build APK
         run: |
           cd android
